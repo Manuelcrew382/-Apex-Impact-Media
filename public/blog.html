@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog | Apex Impact Media - Insights Elite</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        .blog-hero { padding: 140px 0 60px; text-align: center; }
+        .blog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 2.5rem; margin-top: 4rem; }
+        .blog-card {
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+        }
+        .blog-card:hover { transform: translateY(-10px); border-color: var(--primary); }
+        .blog-image { height: 160px; background: #1e293b; position: relative; }
+        .blog-image img { width: 100%; height: 100%; object-fit: cover; opacity: 0.8; }
+        .blog-badge { position: absolute; top: 0.8rem; right: 0.8rem; background: var(--primary); color: white; padding: 0.3rem 0.6rem; border-radius: 6px; font-size: 0.65rem; font-weight: 700; }
+        .blog-body { padding: 1.5rem; flex: 1; }
+        .blog-body h3 { font-size: 1.2rem; margin-bottom: 0.8rem; color: white; line-height: 1.4; }
+        .blog-body p { color: var(--text-dim); font-size: 0.85rem; line-height: 1.5; }
+        .blog-footer { padding: 1rem 1.5rem; border-top: 1px solid var(--glass-border); display: flex; justify-content: flex-end; align-items: center; }
+    </style>
+</head>
+<body>
+    <div id="noise-svg"></div>
+
+    <header class="navbar scrolled" id="navbar">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 0.6rem;">
+                    <div class="logo-icon">A</div>
+                    <span>APEX IMPACT MEDIA</span>
+                </a>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html#inicio">Inicio</a>
+                <a href="index.html#metodo">Método</a>
+                <a href="blog.html" style="color: var(--primary);">Blog</a>
+                <a href="pricing.html">Precios</a>
+                <a href="admin.html">Dashboard</a>
+            </nav>
+            <div class="nav-actions">
+                <div class="theme-toggle" id="theme-toggle"><i data-lucide="moon"></i></div>
+                <div class="menu-toggle" id="menu-toggle"><i data-lucide="menu"></i></div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="blog-hero">
+            <div class="container">
+                <div class="section-header">
+                    <span class="badge">Insights</span>
+                    <h1>Nuestro Blog Gestionado por IA</h1>
+                    <p>Explora las últimas tendencias en diseño, tecnología y conversión.</p>
+                </div>
+
+                <div id="blog-grid" class="blog-grid">
+                    <!-- Posts loaded here -->
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="logo">
+                    <div class="logo-icon">A</div>
+                    <span>Apex Impact Media</span>
+                </div>
+                <p>&copy; 2026 Apex Impact Media. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    <script src="main.js"></script>
+    <script>
+        async function loadBlog() {
+            const grid = document.getElementById('blog-grid');
+            try {
+                const res = await fetch('/api/blog');
+                const posts = await res.json();
+                
+                if(posts.length === 0) {
+                    grid.innerHTML = '<div style="grid-column: 1/-1; padding: 4rem; text-align: center; color: var(--text-dim);">Aún no hay artículos publicados. ¡Vuelve pronto!</div>';
+                    return;
+                }
+
+                grid.innerHTML = posts.map(post => `
+                    <div class="blog-card" onclick="location.href='post.html?slug=${post.slug}'">
+                        <div class="blog-image">
+                            <img src="${post.image || 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2426&auto=format&fit=crop'}" alt="${post.title}">
+                            ${post.is_ai_generated ? '<div class="blog-badge"><i data-lucide="sparkles" style="width:12px; height:12px;"></i> AI INSIGHT</div>' : ''}
+                        </div>
+                        <div class="blog-body">
+                            <span class="badge" style="font-size: 0.7rem; margin-bottom: 1rem;">${post.tags || 'Estrategia'}</span>
+                            <h3>${post.title}</h3>
+                            <p>${post.excerpt || post.content.substring(0, 120).replace(/<[^>]*>/g, '')}...</p>
+                        </div>
+                        <div class="blog-footer">
+                            <a href="post.html?slug=${post.slug}" class="read-more-link">
+                                Leer más <i data-lucide="arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                `).join('');
+                lucide.createIcons();
+            } catch (e) {
+                grid.innerHTML = '<p>Error al cargar el blog.</p>';
+            }
+        }
+        loadBlog();
+    </script>
+</body>
+</html>

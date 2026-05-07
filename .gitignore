@@ -1,0 +1,8 @@
+node_modules/
+.env
+*.sqlite
+database.sqlite
+reporte-elite.pdf
+.DS_Store
+dist/
+build/

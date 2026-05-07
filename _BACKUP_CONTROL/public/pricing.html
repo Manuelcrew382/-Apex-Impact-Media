@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Precios | Apex Impact Media - Elite Web Solutions</title>
+    <meta name="description" content="Tarifa transparente para el desarrollo de tu sitio web profesional. Calidad elite a un precio justo.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://js.stripe.com/v3/"></script>
+    <style>
+        .pricing-hero { padding: 100px 0 40px; text-align: center; }
+        .pricing-card {
+            background: var(--bg-card);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 2rem;
+            max-width: 380px;
+            margin: 1.5rem auto;
+            backdrop-filter: blur(20px);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .pricing-card:hover { transform: translateY(-8px); border-color: var(--primary); box-shadow: 0 15px 30px rgba(99, 102, 241, 0.1); }
+        .price-tag { font-size: 3rem; font-weight: 800; color: var(--text-main); margin: 0.5rem 0; display: flex; align-items: center; justify-content: center; gap: 0.4rem; }
+        .price-tag span { font-size: 1.2rem; color: var(--primary); }
+        .pricing-features { list-style: none; text-align: left; margin: 1.5rem 0; display: grid; gap: 0.8rem; }
+        .pricing-features li { display: flex; align-items: center; gap: 0.7rem; font-size: 0.9rem; color: var(--text-dim); }
+        .pricing-features li i { color: var(--primary); width: 18px; height: 18px; }
+        .btn-pay { width: 100%; padding: 1rem; font-size: 1rem; font-weight: 800; cursor: pointer; }
+    </style>
+</head>
+<body>
+    <div id="noise-svg"></div>
+
+    <header class="navbar scrolled" id="navbar">
+        <div class="container">
+            <div class="logo">
+                <a href="index.html" style="text-decoration: none; color: inherit; display: flex; align-items: center; gap: 0.6rem;">
+                    <div class="logo-icon">A</div>
+                    <span>APEX IMPACT MEDIA</span>
+                </a>
+            </div>
+            <nav class="nav-links">
+                <a href="index.html#inicio">Inicio</a>
+                <a href="index.html#metodo">M&eacute;todo</a>
+                <a href="index.html#proyectos">Proyectos</a>
+                <a href="pricing.html" style="color: var(--primary);">Precios</a>
+                <a href="admin.html">Dashboard</a>
+            </nav>
+            <div class="nav-actions">
+                <div class="theme-toggle" id="theme-toggle"><i data-lucide="moon"></i></div>
+                <div class="menu-toggle" id="menu-toggle"><i data-lucide="menu"></i></div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="pricing-hero">
+            <div class="container">
+                <div class="section-header">
+                    <span class="badge">Inversi&oacute;n Elite</span>
+                    <h1>Tarifa Transparente</h1>
+                    <p>Sin cuotas ocultas. Solo resultados excepcionales.</p>
+                </div>
+
+                <div class="pricing-card">
+                    <div class="badge" style="background: var(--primary-glow); color: white; margin-bottom: 1.5rem;">PLAN &Uacute;NICO</div>
+                    <div class="price-tag" id="display-price">500<span>&euro;</span></div>
+                    <p style="color: var(--text-dim);">Todo incluido por proyecto web</p>
+                    
+                    <ul class="pricing-features" style="text-align: center; display: block;">
+                        <li style="justify-content: center; margin-bottom: 0.5rem;">Dise&ntilde;o UI/UX Exclusivo</li>
+                        <li style="justify-content: center; margin-bottom: 0.5rem;">Desarrollo con React/Next.js</li>
+                        <li style="justify-content: center; margin-bottom: 0.5rem;">Animaciones de Alta Gama</li>
+                        <li style="justify-content: center; margin-bottom: 0.5rem;">SEO &amp; Performance Optimizado</li>
+                        <li style="justify-content: center; margin-bottom: 0.5rem;">Soporte Post-Lanzamiento</li>
+                    </ul>
+
+                    <button onclick="handleCheckout()" class="btn-main btn-pay" id="btn-pay">
+                        Contratar Ahora
+                    </button>
+                    <p style="margin-top: 1rem; font-size: 0.8rem; color: var(--text-dim);">Pago seguro procesado por Stripe</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="logo">
+                    <div class="logo-icon">A</div>
+                    <span>Apex Impact Media</span>
+                </div>
+                <p>&copy; 2026 Apex Impact Media. Todos los derechos reservados.</p>
+                <div class="socials">
+                    <a href="#"><i class="devicon-github-original"></i></a>
+                    <a href="#"><i class="devicon-twitter-original"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="main.js"></script>
+    <script>
+        const stripe = Stripe('pk_test_51TRyOn153P0ofES1xTazeQFpSiGCzsUTQqdoNg6s2mSoZDZ78hDvhXGaMzStohgarqt3kbewfAS2xooWNO89Mjz700S9g4n23i'); // Key de prueba pÃºblica
+
+        async function handleCheckout() {
+            const btn = document.getElementById('btn-pay');
+            btn.disabled = true;
+            btn.innerHTML = 'Procesando...';
+
+            try {
+                // Get current price from settings
+                const settingsRes = await fetch('/api/settings');
+                const settings = await settingsRes.json();
+                const price = settings.pricing ? settings.pricing.basePrice : 500;
+
+                const response = await fetch('/api/payments/create-session', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        planName: 'Elite Project',
+                        price: price
+                    }),
+                });
+
+                const session = await response.json();
+                if (session.error) {
+                    throw new Error(session.error);
+                }
+
+                const result = await stripe.redirectToCheckout({
+                    sessionId: session.id,
+                });
+
+                if (result.error) {
+                    alert(result.error.message);
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Fallo en la pasarela: ' + error.message);
+            } finally {
+                btn.disabled = false;
+                btn.innerHTML = 'Contratar Ahora';
+            }
+        }
+
+        async function updatePrice() {
+            try {
+                const res = await fetch('/api/settings');
+                const data = await res.json();
+                if(data.pricing) {
+                    document.getElementById('display-price').innerHTML = `${data.pricing.basePrice}<span>${data.pricing.currency}</span>`;
+                }
+            } catch(e) {}
+        }
+        updatePrice();
+    </script>
+</body>
+</html>

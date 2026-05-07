@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acceso Administrador | Manuel Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-glow: rgba(99, 102, 241, 0.5);
+        }
+        .login-page {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #050505;
+            color: white;
+            font-family: 'Outfit', sans-serif;
+            margin: 0;
+            overflow: hidden;
+            position: relative;
+        }
+        /* Background Blobs */
+        .blobs {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            overflow: hidden;
+        }
+        .blob {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, var(--primary), #a855f7);
+            filter: blur(120px);
+            border-radius: 50%;
+            opacity: 0.15;
+            pointer-events: none;
+        }
+        .blob-1 { top: -100px; right: -100px; }
+        .blob-2 { bottom: -100px; left: -100px; }
+
+        .login-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 3.5rem 2.5rem;
+            border-radius: 32px;
+            width: 90%;
+            max-width: 420px;
+            backdrop-filter: blur(20px);
+            text-align: center;
+            z-index: 10;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        .login-card h1 {
+            font-size: 2rem !important;
+            margin-bottom: 0.5rem !important;
+            letter-spacing: -1px !important;
+        }
+        .icon-header {
+            width: 52px;
+            height: 52px;
+            background: rgba(99, 102, 241, 0.1);
+            color: var(--primary);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            border: 1px solid rgba(99, 102, 241, 0.2);
+        }
+        .icon-header svg {
+            width: 24px !important;
+            height: 24px !important;
+        }
+        .input-group {
+            margin-bottom: 1.5rem;
+            text-align: left;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 0.6rem;
+            color: #94a3b8;
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+        .input-wrapper svg {
+            position: absolute;
+            left: 1.1rem;
+            color: #475569;
+            width: 18px !important;
+            height: 18px !important;
+            pointer-events: none;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 1rem 1rem 1rem 3.2rem;
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.08);
+            border-radius: 16px;
+            color: white;
+            outline: none;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        .input-group input:focus { 
+            border-color: var(--primary); 
+            background: rgba(255,255,255,0.06);
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.1);
+        }
+        .btn-login {
+            width: 100%;
+            padding: 1.1rem;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 16px;
+            font-weight: 800;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            margin-top: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+        .btn-login svg {
+            width: 20px !important;
+            height: 20px !important;
+        }
+        .btn-login:hover { 
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px var(--primary-glow);
+            filter: brightness(1.1);
+        }
+        .btn-login:active { transform: scale(0.98); }
+        .error-msg {
+            color: #fb7185;
+            background: rgba(251, 113, 133, 0.1);
+            border: 1px solid rgba(251, 113, 133, 0.2);
+            padding: 1rem;
+            border-radius: 12px;
+            margin-bottom: 2rem;
+            display: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            color: #64748b;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+        .back-link svg {
+            width: 16px !important;
+            height: 16px !important;
+        }
+        .back-link:hover { color: var(--primary); }
+    </style>
+</head>
+<body class="login-page">
+    <div class="blobs">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+    </div>
+
+    <div class="login-card">
+        <div class="logo" style="justify-content: center; margin-bottom: 2rem;">
+            <div class="logo-icon">A</div>
+            <span>APEX IMPACT MEDIA</span>
+        </div>
+        <h1 style="margin-bottom: 0.5rem; font-weight: 800; letter-spacing: -1px;">Apex Impact Media Admin</h1>
+        <p style="color: #64748b; margin-bottom: 2.5rem; font-size: 1.1rem;">Inicia sesión para gestionar tu imperio digital.</p>
+        
+        <div id="error" class="error-msg"></div>
+
+        <form id="login-form">
+            <div class="input-group">
+                <label>Usuario</label>
+                <div class="input-wrapper">
+                    <i data-lucide="user"></i>
+                    <input type="text" id="username" placeholder="admin" required>
+                </div>
+            </div>
+            <div class="input-group">
+                <label>Contraseña</label>
+                <div class="input-wrapper">
+                    <i data-lucide="lock"></i>
+                    <input type="password" id="password" placeholder="••••••••" required>
+                </div>
+            </div>
+            <button type="submit" class="btn-login">
+                Acceder al Dashboard
+                <i data-lucide="arrow-right"></i>
+            </button>
+        </form>
+
+        <div style="margin-top: 2.5rem;">
+            <a href="index.html" class="back-link">
+                <i data-lucide="chevron-left"></i>
+                Volver al inicio
+            </a>
+        </div>
+    </div>
+
+    <!-- GSAP for animations -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+    <script>
+        // Initialize Icons with explicit size
+        lucide.createIcons({
+            attrs: {
+                width: 20,
+                height: 20,
+                'stroke-width': 2.5
+            }
+        });
+
+        // GSAP Animations
+        const tl = gsap.timeline();
+        tl.from('.login-card', { 
+            y: 40, 
+            opacity: 0, 
+            duration: 1.2, 
+            ease: 'power4.out',
+            delay: 0.2
+        })
+        .from('.blob', { 
+            scale: 0.5, 
+            opacity: 0, 
+            duration: 2, 
+            stagger: 0.3, 
+            ease: 'power2.out' 
+        }, '-=1');
+
+        // Form Submission
+        const form = document.getElementById('login-form');
+        const errorDiv = document.getElementById('error');
+
+        form.onsubmit = async (e) => {
+            e.preventDefault();
+            const submitBtn = form.querySelector('.btn-login');
+            const originalText = submitBtn.innerHTML;
+            
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            errorDiv.style.display = 'none';
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span style="opacity: 0.7">Autenticando...</span>';
+
+            try {
+                const res = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ username, password })
+                });
+
+                if (res.ok) {
+                    const data = await res.json();
+                    localStorage.setItem('adminToken', data.token);
+                    
+                    // Smooth transition to dashboard
+                    gsap.to('.login-card', { 
+                        scale: 0.95, 
+                        opacity: 0, 
+                        duration: 0.4, 
+                        onComplete: () => window.location.href = 'dashboard.html'
+                    });
+                } else {
+                    const data = await res.json();
+                    errorDiv.textContent = data.message || 'Credenciales incorrectas';
+                    errorDiv.style.display = 'block';
+                    gsap.from(errorDiv, { y: -10, opacity: 0, duration: 0.4 });
+                }
+            } catch (err) {
+                console.error(err);
+                errorDiv.textContent = 'Error de conexión con el servidor.';
+                errorDiv.style.display = 'block';
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalText;
+            }
+        };
+    </script>
+</body>
+</html>

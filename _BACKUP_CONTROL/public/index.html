@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex Impact Media | Desarrollo Web Elite & Conversión</title>
+    <meta name="description" content="Apex Impact Media - Diseño y desarrollo de sitios web profesionales, dinámicos e intuitivos para llevar tu marca al siguiente nivel.">
+    
+    <!-- Open Graph / Facebook / WhatsApp -->
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Apex Impact Media | Elite Web Solutions">
+    <meta property="og:description" content="Diseño y desarrollo web de alto impacto para marcas que buscan la excelencia.">
+    <meta property="og:image" content="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2426&auto=format&fit=crop">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:title" content="Apex Impact Media | Elite Web Solutions">
+    <meta property="twitter:description" content="Diseño y desarrollo web de alto impacto.">
+    <meta property="twitter:image" content="https://images.unsplash.com/photo-1460925895917-afdab827c52f?q=80&w=2426&auto=format&fit=crop">
+
+    <!-- Favicon (Elite SVG) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='25' fill='%236366f1'/><text x='50%' y='55%' dominant-baseline='central' text-anchor='middle' font-family='Outfit, sans-serif' font-size='60' font-weight='800' fill='white'>A</text></svg>">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="cookies.css">
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Smooth Scroll (Lenis) -->
+    <script src="https://cdn.jsdelivr.net/gh/studio-freight/lenis@1.0.19/bundled/lenis.min.js"></script>
+    
+    <!-- DevIcon for real tech logos -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+</head>
+<body>
+    <div id="noise-svg"></div>
+    <div class="scroll-progress-bar" id="scroll-progress"></div>
+
+    <header class="navbar" id="navbar">
+        <div class="container">
+            <div class="logo">
+                <div class="logo-icon">A</div>
+                <span>APEX IMPACT MEDIA</span>
+            </div>
+            <nav class="nav-links">
+                <a href="#inicio">Inicio</a>
+                <a href="#metodo">M&eacute;todo</a>
+                <a href="blog.html">Blog</a>
+                <a href="#proyectos">Proyectos</a>
+                <a href="pricing.html">Precios</a>
+                <a href="#contacto">Contacto</a>
+                <a href="admin.html">Dashboard</a>
+            </nav>
+            <div class="nav-actions">
+                <div class="theme-toggle" id="theme-toggle">
+                    <i data-lucide="moon"></i>
+                </div>
+                <div class="menu-toggle" id="menu-toggle">
+                    <i data-lucide="menu"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section id="inicio" class="hero">
+            <div class="hero-bg">
+                <div class="blob"></div>
+            </div>
+            <div class="container">
+                <div class="hero-content">
+                    <span class="badge">Web Design & Development</span>
+                    <h1>Transformamos tu visión en una <span class="gradient-text">presencia digital elite</span></h1>
+                    <p>Ayudamos a profesionales y empresas a destacar con sitios web de alto rendimiento, diseño impecable y tecnología de vanguardia.</p>
+                    <div class="hero-btns">
+                        <a href="pricing.html" class="btn-main">Ver Planes & Precios</a>
+                        <a href="#proyectos" class="btn-secondary">Nuestro Portafolio</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="servicios" class="features">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Nuestra Excelencia</h2>
+                    <p>Combinamos diseño de vanguardia con funcionalidad impecable.</p>
+                </div>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="icon-wrapper">
+                            <i data-lucide="layout"></i>
+                        </div>
+                        <h3>Diseño Intuitivo</h3>
+                        <p>Interfaces pensadas para el usuario, priorizando la facilidad de uso y la estética.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon-wrapper">
+                            <i data-lucide="zap"></i>
+                        </div>
+                        <h3>Alto Rendimiento</h3>
+                        <p>Optimización máxima para que tu web vuele en cualquier dispositivo.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="icon-wrapper">
+                            <i data-lucide="shield-check"></i>
+                        </div>
+                        <h3>Profesionalidad</h3>
+                        <p>Código limpio, seguro y escalable para las necesidades de tu negocio.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <section id="metodo" class="method">
+            <div class="container">
+                <div class="section-header">
+                    <span class="badge">Estrategia de &Eacute;lite</span>
+                    <h2>Nuestro M&eacute;todo de Trabajo</h2>
+                    <p>Un proceso refinado, paso a paso, dise&ntilde;ado para transformar ideas complejas en soluciones digitales impecables.</p>
+                </div>
+                <div class="method-steps">
+                    <div class="method-step">
+                        <div class="step-number">01</div>
+                        <div class="step-content">
+                            <div class="step-icon"><i data-lucide="search"></i></div>
+                            <h3>Descubrimiento &amp; An&aacute;lisis</h3>
+                            <p>Entendemos tu negocio, tus objetivos y a tu audiencia para cimentar el &eacute;xito del proyecto.</p>
+                        </div>
+                    </div>
+                    <div class="method-step">
+                        <div class="step-number">02</div>
+                        <div class="step-content">
+                            <div class="step-icon"><i data-lucide="map"></i></div>
+                            <h3>Estrategia Digital</h3>
+                            <p>Planificamos la arquitectura de la información y el flujo de usuario para una conversión máxima.</p>
+                        </div>
+                    </div>
+                    <div class="method-step">
+                        <div class="step-number">03</div>
+                        <div class="step-content">
+                            <div class="step-icon"><i data-lucide="pen-tool"></i></div>
+                            <h3>Diseño de Experiencia</h3>
+                            <p>Interfaces visuales de alto impacto que reflejan la identidad y valores de tu marca.</p>
+                        </div>
+                    </div>
+                    <div class="method-step">
+                        <div class="step-number">04</div>
+                        <div class="step-content">
+                            <div class="step-icon"><i data-lucide="code-2"></i></div>
+                            <h3>Ingeniería & Desarrollo</h3>
+                            <p>Construimos aplicaciones robustas y escalables utilizando las tecnologías más avanzadas.</p>
+                        </div>
+                    </div>
+                    <div class="method-step">
+                        <div class="step-number">05</div>
+                        <div class="step-content">
+                            <div class="step-icon"><i data-lucide="rocket"></i></div>
+                            <h3>Despliegue & Evolución</h3>
+                            <p>Lanzamiento optimizado y soporte continuo para asegurar el crecimiento de tu presencia digital.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="stack" class="stack">
+            <div class="container">
+                <div class="section-header">
+                    <span class="badge">Ecosistema Digital</span>
+                    <h2>Tecnologías de Vanguardia</h2>
+                    <p>Utilizamos las herramientas más potentes y modernas para garantizar que cada proyecto sea rápido, seguro y escalable.</p>
+                </div>
+                <div class="stack-grid">
+                    <div class="stack-item" style="--glow-color: #e34f26;">
+                        <i class="devicon-html5-plain colored"></i>
+                        <span>HTML5</span>
+                    </div>
+                    <div class="stack-item" style="--glow-color: #1572b6;">
+                        <i class="devicon-css3-plain colored"></i>
+                        <span>CSS3</span>
+                    </div>
+                    <div class="stack-item" style="--glow-color: #f7df1e;">
+                        <i class="devicon-javascript-plain colored"></i>
+                        <span>JavaScript</span>
+                    </div>
+                    <div class="stack-item" style="--glow-color: #61dafb;">
+                        <i class="devicon-react-original colored"></i>
+                        <span>React</span>
+                    </div>
+                    <div class="stack-item" style="--glow-color: #000000;">
+                        <i class="devicon-nextjs-plain colored"></i>
+                        <span>Next.js</span>
+                    </div>
+                    <div class="stack-item" style="--glow-color: #38bdf8;">
+                        <i class="devicon-tailwindcss-plain colored"></i>
+                        <span>Tailwind</span>
+                    </div>
+                    <div class="stack-item" style="--glow-color: #339933;">
+                        <i class="devicon-nodejs-plain colored"></i>
+                        <span>Node.js</span>
+                    </div>
+                    <div class="stack-item" style="--glow-color: #3178c6;">
+                        <i class="devicon-typescript-plain colored"></i>
+                        <span>TypeScript</span>
+                    </div>
+                    <div class="stack-item" style="--glow-color: #a259ff;">
+                        <i class="devicon-figma-plain colored"></i>
+                        <span>Figma</span>
+                    </div>
+                    <div class="stack-item" style="--glow-color: #f05032;">
+                        <i class="devicon-git-plain colored"></i>
+                        <span>Git</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="proyectos" class="projects">
+            <div class="container">
+                <div class="section-header">
+                    <h2>Proyectos Destacados</h2>
+                    <p>Una muestra de nuestra capacidad creativa y técnica.</p>
+                </div>
+                <div class="projects-grid" id="projects-grid">
+                    <!-- Projects loaded dynamically -->
+                </div>
+            </div>
+        </section>
+
+        <section id="precios-preview" class="pricing-preview">
+            <div class="container">
+                <div class="pricing-box">
+                    <div class="pricing-info">
+                        <span class="badge">Inversión Inteligente</span>
+                        <h1>Creamos Experiencias que <span class="gradient-text">Impactan</span></h1>
+                        <p>En Apex Impact Media diseñamos y desarrollamos soluciones web de alto rendimiento orientadas a resultados y conversión.</p>
+                    </div>
+                    <div class="pricing-action">
+                        <div class="price-bubble">
+                            <span class="from">Desde</span>
+                            <span class="amount">500€</span>
+                            <span class="unit">/proyecto</span>
+                        </div>
+                        <a href="pricing.html" class="btn-main">Ver Detalles del Plan <i data-lucide="arrow-right"></i></a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="testimonios" class="testimonials-modern">
+            <div class="section-header">
+                <span class="badge">Social Proof</span>
+                <h2>Resultados que hablan por sí solos</h2>
+            </div>
+
+            <div class="testimonial-wall">
+                <div class="testimonial-track">
+                    <!-- Testimonios Repetidos para el Loop Infinito -->
+                    <div class="testimonial-node">
+                        <p>"Apex Impact Media transformó nuestra facturación. El diseño es simplemente arte funcional."</p>
+                        <div class="author">
+                            <div class="author-img">JD</div>
+                            <div class="author-meta">
+                                <strong>Julian David</strong>
+                                <span>CEO TechVision</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-node">
+                        <p>"Exclusividad y rendimiento en cada píxel. Un socio estratégico invaluable."</p>
+                        <div class="author">
+                            <div class="author-img">MA</div>
+                            <div class="author-meta">
+                                <strong>Maria Alarcón</strong>
+                                <span>Founding Partner</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-node">
+                        <p>"La velocidad de carga y el SEO nos pusieron en el mapa en tiempo récord."</p>
+                        <div class="author">
+                            <div class="author-img">SR</div>
+                            <div class="author-meta">
+                                <strong>Sofía Rivas</strong>
+                                <span>GlowUp Marketing</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Nuevos Testimonios -->
+                    <div class="testimonial-node">
+                        <p>"La mejor inversión en branding digital que hemos hecho en años. 100% recomendados."</p>
+                        <div class="author">
+                            <div class="author-img">AV</div>
+                            <div class="author-meta">
+                                <strong>Andrés Villa</strong>
+                                <span>Art Director</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-node">
+                        <p>"El sistema de pagos de Stripe se integró sin un solo error. Seguridad total."</p>
+                        <div class="author">
+                            <div class="author-img">LM</div>
+                            <div class="author-meta">
+                                <strong>Lucía Méndez</strong>
+                                <span>E-commerce Expert</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-node">
+                        <p>"Diseño disruptivo que capta la atención desde el primer segundo. Brutal."</p>
+                        <div class="author">
+                            <div class="author-img">MP</div>
+                            <div class="author-meta">
+                                <strong>Marco Polo</strong>
+                                <span>Startup Founder</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-node">
+                        <p>"El mejor sistema de gestión de contenidos que hemos usado jamás."</p>
+                        <div class="author">
+                            <div class="author-img">RC</div>
+                            <div class="author-meta">
+                                <strong>Roberto C.</strong>
+                                <span>NewsFlow Editor</span>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Duplicados para el loop infinito (Primeras 4 para cerrar el círculo) -->
+                    <div class="testimonial-node">
+                        <p>"Apex Impact Media transformó nuestra facturación. El diseño es simplemente arte funcional."</p>
+                        <div class="author">
+                            <div class="author-img">JD</div>
+                            <div class="author-meta">
+                                <strong>Julian David</strong>
+                                <span>CEO TechVision</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="testimonial-node">
+                        <p>"Exclusividad y rendimiento en cada píxel. Un socio estratégico invaluable."</p>
+                        <div class="author">
+                            <div class="author-img">MA</div>
+                            <div class="author-meta">
+                                <strong>Maria Alarcón</strong>
+                                <span>Founding Partner</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="faq" class="faq elite-version">
+            <div class="container">
+                <div class="faq-split">
+                    <div class="faq-info">
+                        <span class="badge">Soporte</span>
+                        <h2>Preguntas <br><span class="gradient-text">Frecuentes</span></h2>
+                        <p>Resolvemos tus dudas con total transparencia. Si no encuentras lo que buscas, nuestro equipo está a un clic de distancia.</p>
+                        
+                        <div class="faq-cta">
+                            <p>¿Tienes una duda específica?</p>
+                            <a href="#contacto" class="read-more-link">Hablar con un experto <i data-lucide="arrow-right"></i></a>
+                        </div>
+                    </div>
+
+                    <div class="faq-accordion-list">
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <span>01</span>
+                                <h3>¿Cuánto tiempo toma desarrollar un proyecto?</h3>
+                                <div class="plus-icon"></div>
+                            </div>
+                            <div class="faq-answer">
+                                <p>Dependiendo de la complejidad, un proyecto suele tomar entre 2 y 4 semanas. Nos enfocamos en la calidad sobre la cantidad para asegurar que cada píxel sea perfecto.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <span>02</span>
+                                <h3>¿Qué tecnologías utilizan en el stack?</h3>
+                                <div class="plus-icon"></div>
+                            </div>
+                            <div class="faq-answer">
+                                <p>Trabajamos con el stack más moderno: React/Next.js para el frontend, Node.js para el backend y animaciones de alta gama con GSAP para una experiencia fluida.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <span>03</span>
+                                <h3>¿Cómo funciona el proceso de pago?</h3>
+                                <div class="plus-icon"></div>
+                            </div>
+                            <div class="faq-answer">
+                                <p>Ofrecemos pagos seguros a través de Stripe. Generalmente trabajamos con un 50% de inversión inicial y el 50% restante al finalizar el proyecto y asegurar tu satisfacción total.</p>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <div class="faq-question">
+                                <span>04</span>
+                                <h3>¿La web estará optimizada para SEO?</h3>
+                                <div class="plus-icon"></div>
+                            </div>
+                            <div class="faq-answer">
+                                <p>Absolutamente. Todos nuestros desarrollos incluyen optimización técnica de SEO desde el primer día: velocidad de carga extrema, etiquetas semánticas y estructura de datos.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contacto" class="contact">
+            <div class="container">
+                <div class="contact-card">
+                    <div class="contact-text">
+                        <h2>¿Tienes un proyecto en mente?</h2>
+                        <p>Estamos listos para llevar tu visión al siguiente nivel. Contáctanos hoy mismo.</p>
+                    </div>
+                    <form class="contact-form">
+                        <input type="text" placeholder="Nombre completo" required>
+                        <input type="email" placeholder="Correo electrónico" required>
+                        <textarea placeholder="Cuéntanos sobre tu proyecto" rows="4" required></textarea>
+                        <button type="submit" class="btn-main">Enviar Mensaje</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <div class="floating-cta" id="floating-cta">
+        <a href="pricing.html" class="btn-floating">
+            <span>Empezar Proyecto</span>
+            <i data-lucide="zap"></i>
+        </a>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="logo">
+                    <div class="logo-icon">A</div>
+                    <span>Apex Impact Media</span>
+                </div>
+                <p>&copy; 2026 Apex Impact Media. Todos los derechos reservados. | <a href="legal.html" style="color: inherit; text-decoration: underline;">Aviso Legal</a> | <a href="privacidad.html" style="color: inherit; text-decoration: underline;">Privacidad</a></p>
+                <div class="socials">
+                    <a href="#"><i class="devicon-github-original"></i></a>
+                    <a href="#"><i class="devicon-twitter-original"></i></a>
+                    <a href="#"><i class="devicon-linkedin-plain"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Cookie Banner -->
+    <div id="cookie-banner" class="cookie-banner">
+        <div class="cookie-content">
+            <i data-lucide="cookie"></i>
+            <p>Utilizamos cookies para asegurar que recibas la mejor experiencia en nuestra web. <a href="privacidad.html">Leer más</a></p>
+            <button id="accept-cookies" class="btn-main" style="padding: 0.6rem 1.5rem; font-size: 0.8rem;">Aceptar</button>
+        </div>
+    </div>
+
+    <!-- GSAP Libraries -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+    
+    <!-- Custom Scripts -->
+    <script src="main.js"></script>
+</body>
+</html>

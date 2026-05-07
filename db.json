@@ -1,0 +1,37 @@
+{
+  "projects": [
+    {
+      "id": 1,
+      "title": "E-Commerce de Lujo",
+      "description": "Tienda online premium para una marca de joyería artesanal, con checkout ultra rápido.",
+      "tag": "Desarrollo Full-Stack",
+      "image": "https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&q=80&w=800"
+    },
+    {
+      "id": 3,
+      "title": "Plataforma de Reservas",
+      "description": "Sistema dinámico para una cadena de estudios de yoga, con integración de pagos y gestión de clases.",
+      "tag": "Web Application",
+      "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=800"
+    },
+    {
+      "id": 4,
+      "title": "SaaS Dashboard",
+      "description": "Panel de control avanzado para la gestión de inventarios y logística empresarial.",
+      "tag": "Dashboard UI",
+      "image": "https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=800"
+    }
+  ],
+  "metrics": {
+    "visits": 1284,
+    "clicks": 450,
+    "messages": 48
+  },
+  "interactions": [],
+  "settings": {
+    "pricing": {
+      "basePrice": 500,
+      "currency": "€"
+    }
+  }
+}

@@ -1,0 +1,41 @@
+/* Cookie Banner Elite Styles */
+.cookie-banner {
+    position: fixed;
+    bottom: 2rem;
+    left: 2rem;
+    right: 2rem;
+    max-width: 600px;
+    margin: 0 auto;
+    background: rgba(15, 15, 20, 0.9);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 1.5rem 2rem;
+    border-radius: 24px;
+    z-index: 10000;
+    display: none;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+    transform: translateY(100px);
+    opacity: 0;
+    transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.cookie-banner.show {
+    display: block;
+    transform: translateY(0);
+    opacity: 1;
+}
+
+.cookie-content {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.cookie-content i { color: #6366f1; width: 32px; height: 32px; }
+.cookie-content p { font-size: 0.9rem; color: rgba(255, 255, 255, 0.6); flex: 1; margin: 0; }
+.cookie-content a { color: white; text-decoration: underline; }
+
+@media (max-width: 600px) {
+    .cookie-banner { bottom: 1rem; left: 1rem; right: 1rem; padding: 1rem; }
+    .cookie-content { flex-direction: column; text-align: center; gap: 1rem; }
+}
